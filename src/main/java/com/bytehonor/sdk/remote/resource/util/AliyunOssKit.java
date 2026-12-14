@@ -13,7 +13,7 @@ import com.bytehonor.sdk.remote.resource.constant.ResourceHost;
  * @author lijianqiang
  *
  */
-public class AliyunOssUtils {
+public class AliyunOssKit {
 
     /**
      * 不能以斜杆开头
