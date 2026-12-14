@@ -5,6 +5,7 @@ import com.bytehonor.sdk.concept.media.constant.MediaUsageEnum;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.util.PathKit;
 import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
+import com.bytehonor.sdk.remote.resource.constant.ResourceHost;
 
 /**
  * 阿里云 OSS Key 与 CDN URL 生成工具。
@@ -63,20 +64,19 @@ public class AliyunOssUtils {
     }
 
     /**
-     * 生成图片在国内 CDN 的访问地址。
+     * 生成图片OSS访问地址。
      *
      * @param usage     资源用途
      * @param originUrl 原始地址
      * @param permanent 是否永久资源
      * @return CDN 地址
      */
-    @Deprecated
-    public static String imageCdnUrlChina(MediaUsageEnum usage, String originUrl, boolean permanent) {
+    public static String digitUrlImage(MediaUsageEnum usage, String originUrl, boolean permanent) {
         Tools.requireNonNull(usage, "usage");
         Tools.requireNonNull(originUrl, "originUrl");
 
         String ossKey = ossKey(usage.getKey(), MediaTypeEnum.IMAGE.getKey(), originUrl, permanent);
-        return cdnUrlChina(ossKey);
+        return ossUrl(ResourceHost.DIGIT_RES_OSS_HOST, ossKey);
     }
 
     /**
@@ -88,14 +88,13 @@ public class AliyunOssUtils {
      * @param permanent 是否永久资源
      * @return CDN 地址
      */
-    @Deprecated
-    public static String cdnUrlChina(MediaUsageEnum usage, MediaTypeEnum type, String originUrl, boolean permanent) {
+    public static String digitUrl(MediaUsageEnum usage, MediaTypeEnum type, String originUrl, boolean permanent) {
         Tools.requireNonNull(usage, "usage");
         Tools.requireNonNull(type, "type");
         Tools.requireNonNull(originUrl, "originUrl");
 
         String ossKey = ossKey(usage.getKey(), type.getKey(), originUrl, permanent);
-        return ossUrl(AliyunCdnUtils.chinaHost(ossKey), ossKey);
+        return digitUrl(ossKey);
     }
 
     /**
@@ -104,9 +103,8 @@ public class AliyunOssUtils {
      * @param ossKey 对象键
      * @return CDN 地址
      */
-    @Deprecated
-    public static String cdnUrlChina(String ossKey) {
+    public static String digitUrl(String ossKey) {
         Tools.requireNonNull(ossKey, "ossKey");
-        return ossUrl(AliyunCdnUtils.chinaHost(ossKey), ossKey);
+        return ossUrl(ResourceHost.DIGIT_RES_OSS_HOST, ossKey);
     }
 }
