@@ -50,61 +50,44 @@ public class AliyunOssUtils {
         return ossKey(filePath);
     }
 
-    /**
-     * 拼接完整 OSS 访问地址。
-     *
-     * @param host   访问域名
-     * @param ossKey 对象键
-     * @return 完整访问 URL
-     */
-    public static String ossUrl(String host, String ossKey) {
+    public static String connect(String host, String ossKey) {
         Tools.requireNonNull(host, "host");
         Tools.requireNonNull(ossKey, "ossKey");
         return PathKit.connect(host, ossKey);
     }
 
-    /**
-     * 生成图片OSS访问地址。
-     *
-     * @param usage     资源用途
-     * @param originUrl 原始地址
-     * @param permanent 是否永久资源
-     * @return CDN 地址
-     */
-    public static String digitUrlImage(MediaUsageEnum usage, String originUrl, boolean permanent) {
+    public static String urlCdnImage(MediaUsageEnum usage, String originUrl, boolean permanent) {
         Tools.requireNonNull(usage, "usage");
         Tools.requireNonNull(originUrl, "originUrl");
 
         String ossKey = ossKey(usage.getKey(), MediaTypeEnum.IMAGE.getKey(), originUrl, permanent);
-        return ossUrl(ResourceHost.DIGIT_RES_OSS_HOST, ossKey);
+        return connect(ResourceHost.DIGIT_RES_CDN_HOST, ossKey);
     }
 
-    /**
-     * 生成指定用途和类型资源的国内 CDN 地址。
-     *
-     * @param usage     资源用途
-     * @param type      媒体类型
-     * @param originUrl 原始地址
-     * @param permanent 是否永久资源
-     * @return CDN 地址
-     */
-    public static String digitUrl(MediaUsageEnum usage, MediaTypeEnum type, String originUrl, boolean permanent) {
+    public static String urlCdn(MediaUsageEnum usage, MediaTypeEnum type, String originUrl, boolean permanent) {
         Tools.requireNonNull(usage, "usage");
         Tools.requireNonNull(type, "type");
         Tools.requireNonNull(originUrl, "originUrl");
 
         String ossKey = ossKey(usage.getKey(), type.getKey(), originUrl, permanent);
-        return digitUrl(ossKey);
+        return connect(ResourceHost.DIGIT_RES_CDN_HOST, ossKey);
     }
 
-    /**
-     * 根据已生成的 OSS Key 获取国内 CDN 地址。
-     *
-     * @param ossKey 对象键
-     * @return CDN 地址
-     */
-    public static String digitUrl(String ossKey) {
-        Tools.requireNonNull(ossKey, "ossKey");
-        return ossUrl(ResourceHost.DIGIT_RES_OSS_HOST, ossKey);
+    public static String urlOssImage(MediaUsageEnum usage, String originUrl, boolean permanent) {
+        Tools.requireNonNull(usage, "usage");
+        Tools.requireNonNull(originUrl, "originUrl");
+
+        String ossKey = ossKey(usage.getKey(), MediaTypeEnum.IMAGE.getKey(), originUrl, permanent);
+        return connect(ResourceHost.DIGIT_RES_OSS_HOST, ossKey);
     }
+
+    public static String urlOss(MediaUsageEnum usage, MediaTypeEnum type, String originUrl, boolean permanent) {
+        Tools.requireNonNull(usage, "usage");
+        Tools.requireNonNull(type, "type");
+        Tools.requireNonNull(originUrl, "originUrl");
+
+        String ossKey = ossKey(usage.getKey(), type.getKey(), originUrl, permanent);
+        return connect(ResourceHost.DIGIT_RES_OSS_HOST, ossKey);
+    }
+
 }
