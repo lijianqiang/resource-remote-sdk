@@ -1,9 +1,9 @@
 package com.bytehonor.sdk.remote.resource.util;
 
-import com.bytehonor.sdk.concept.media.constant.MediaConstants;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.util.MD5Kit;
 import com.bytehonor.sdk.framework.lang.util.PathKit;
+import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
 
 /**
  * 媒体资源标识、文件名与路径规则工具。
@@ -11,11 +11,8 @@ import com.bytehonor.sdk.framework.lang.util.PathKit;
  * @author lijianqiang
  *
  */
+@Deprecated
 public class MediaDefineUtils {
-
-    private static final String DOT = MediaConstants.DOT;
-
-    private static final String TEMP_DIR = MediaConstants.TEMP_DIR;
 
     /**
      * 根据 URL 生成资源唯一标识 resid。
@@ -33,7 +30,7 @@ public class MediaDefineUtils {
     /**
      * 根据 resid 与后缀生成资源文件名。
      *
-     * @param resid 资源标识
+     * @param resid  资源标识
      * @param subfix 文件后缀
      * @return 文件名
      */
@@ -42,8 +39,8 @@ public class MediaDefineUtils {
 
         StringBuilder sb = new StringBuilder(resid);
         if (subfix != null && subfix.length() > 1) {
-            if (subfix.startsWith(DOT) == false) {
-                sb.append(DOT);
+            if (subfix.startsWith(ResourceConstants.DOT) == false) {
+                sb.append(ResourceConstants.DOT);
             }
             sb.append(subfix);
         }
@@ -78,7 +75,7 @@ public class MediaDefineUtils {
 
         String path = PathKit.connect(fileDir, fileName);
         if (permanent == false) {
-            path = PathKit.connect(TEMP_DIR, path);
+            path = PathKit.connect(ResourceConstants.TEMP_DIR, path);
         }
         return path;
     }

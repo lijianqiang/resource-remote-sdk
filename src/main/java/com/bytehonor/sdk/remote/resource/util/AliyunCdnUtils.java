@@ -16,6 +16,7 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
  * @author lijianqiang
  *
  */
+@Deprecated
 public class AliyunCdnUtils {
 
     private static final int MAX = 16;

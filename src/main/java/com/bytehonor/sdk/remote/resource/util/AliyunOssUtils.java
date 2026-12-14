@@ -1,10 +1,10 @@
 package com.bytehonor.sdk.remote.resource.util;
 
-import com.bytehonor.sdk.concept.media.constant.MediaConstants;
 import com.bytehonor.sdk.concept.media.constant.MediaTypeEnum;
 import com.bytehonor.sdk.concept.media.constant.MediaUsageEnum;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.util.PathKit;
+import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
 
 /**
  * 阿里云 OSS Key 与 CDN URL 生成工具。
@@ -22,8 +22,8 @@ public class AliyunOssUtils {
      */
     public static String ossKey(String filePath) {
         Tools.requireNonNull(filePath, "filePath");
-        String key = PathKit.connect(MediaConstants.ROOT_V1, filePath);
-        if (key.startsWith(MediaConstants.SPL)) {
+        String key = PathKit.connect(ResourceConstants.ROOT_V1, filePath);
+        if (key.startsWith(ResourceConstants.SPL)) {
             key = key.substring(1);
         }
         return key;
@@ -43,16 +43,16 @@ public class AliyunOssUtils {
         Tools.requireNonNull(type, "type");
         Tools.requireNonNull(originUrl, "originUrl");
 
-        String fileName = MediaDefineUtils.nameByUrl(originUrl);
+        String fileName = ResourceKit.nameByUrl(originUrl);
         String fileDir = PathKit.connect(usage, type);
-        String filePath = MediaDefineUtils.fullPath(fileDir, fileName, permanent);
+        String filePath = ResourceKit.fullPath(fileDir, fileName, permanent);
         return ossKey(filePath);
     }
 
     /**
      * 拼接完整 OSS 访问地址。
      *
-     * @param host 访问域名
+     * @param host   访问域名
      * @param ossKey 对象键
      * @return 完整访问 URL
      */
@@ -65,11 +65,12 @@ public class AliyunOssUtils {
     /**
      * 生成图片在国内 CDN 的访问地址。
      *
-     * @param usage 资源用途
+     * @param usage     资源用途
      * @param originUrl 原始地址
      * @param permanent 是否永久资源
      * @return CDN 地址
      */
+    @Deprecated
     public static String imageCdnUrlChina(MediaUsageEnum usage, String originUrl, boolean permanent) {
         Tools.requireNonNull(usage, "usage");
         Tools.requireNonNull(originUrl, "originUrl");
@@ -81,12 +82,13 @@ public class AliyunOssUtils {
     /**
      * 生成指定用途和类型资源的国内 CDN 地址。
      *
-     * @param usage 资源用途
-     * @param type 媒体类型
+     * @param usage     资源用途
+     * @param type      媒体类型
      * @param originUrl 原始地址
      * @param permanent 是否永久资源
      * @return CDN 地址
      */
+    @Deprecated
     public static String cdnUrlChina(MediaUsageEnum usage, MediaTypeEnum type, String originUrl, boolean permanent) {
         Tools.requireNonNull(usage, "usage");
         Tools.requireNonNull(type, "type");
@@ -102,13 +104,9 @@ public class AliyunOssUtils {
      * @param ossKey 对象键
      * @return CDN 地址
      */
+    @Deprecated
     public static String cdnUrlChina(String ossKey) {
         Tools.requireNonNull(ossKey, "ossKey");
         return ossUrl(AliyunCdnUtils.chinaHost(ossKey), ossKey);
     }
-
-//    public static String cdnUrlGlobal(String ossKey) {
-//        Tools.requireNonNull(ossKey, "ossKey");
-//        return ossUrl(AliyunCdnUtils.globalHost(ossKey), ossKey);
-//    }
 }
