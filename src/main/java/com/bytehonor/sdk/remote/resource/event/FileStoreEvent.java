@@ -34,17 +34,11 @@ public class FileStoreEvent implements Serializable {
      */
     private String referer;
 
-    /**
-     * 附加信息
-     */
-    private String extra;
-
     public FileStoreEvent() {
         this.originUrl = "";
         this.storePath = "";
         this.permanent = false;
         this.referer = "";
-        this.extra = "";
     }
 
     public static FileStoreEvent of(String originUrl, boolean permanent) {
@@ -92,13 +86,4 @@ public class FileStoreEvent implements Serializable {
     public void setReferer(String referer) {
         this.referer = referer;
     }
-
-    public String getExtra() {
-        return extra;
-    }
-
-    public void setExtra(String extra) {
-        this.extra = extra;
-    }
-
 }
