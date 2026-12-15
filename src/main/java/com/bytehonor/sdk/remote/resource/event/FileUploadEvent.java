@@ -10,12 +10,12 @@ import com.bytehonor.sdk.remote.resource.util.ResourceKit;
  * @author lijianqiang
  *
  */
-public class ImageUploadEvent implements Serializable {
+public class FileUploadEvent implements Serializable {
 
     private static final long serialVersionUID = 5838235414008663670L;
 
     /**
-     * 原始图片地址。
+     * 原始地址。
      */
     private String originUrl;
 
@@ -34,21 +34,21 @@ public class ImageUploadEvent implements Serializable {
      */
     private String referer;
 
-    public ImageUploadEvent() {
+    public FileUploadEvent() {
         this.originUrl = "";
         this.storePath = "";
         this.permanent = false;
         this.referer = "";
     }
     
-    public static ImageUploadEvent of(String originUrl, boolean permanent) {
-        ImageUploadEvent event = new ImageUploadEvent();
+    public static FileUploadEvent of(String originUrl, boolean permanent) {
+        FileUploadEvent event = new FileUploadEvent();
         event.setOriginUrl(originUrl);
         event.setPermanent(permanent);
         return event;
     }
     
-    public ImageUploadEvent pathWith(String... paths) {
+    public FileUploadEvent pathWith(String... paths) {
         if (paths != null) {
             this.setStorePath(ResourceKit.pathWith(paths));
         }
