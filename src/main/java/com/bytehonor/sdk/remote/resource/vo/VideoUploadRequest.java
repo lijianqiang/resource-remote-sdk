@@ -2,8 +2,6 @@ package com.bytehonor.sdk.remote.resource.vo;
 
 import java.io.Serializable;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 /**
  * 视频上传请求对象。
  *
@@ -17,44 +15,36 @@ public class VideoUploadRequest implements Serializable {
 	/**
 	 * 视频播放地址。
 	 */
-	@JsonProperty("play_url")
 	private String playUrl;
 
-	@JsonProperty("media_name")
 	private String mediaName;
 
-	@JsonProperty("author_name")
 	private String authorName;
 
 	private String title;
 
 	private String orientation;
 
-	@JsonProperty("duration_second")
 	private Integer durationSecond;
 
 	/**
 	 * 视频封面地址。
 	 */
-	@JsonProperty("cover_url")
 	private String coverUrl;
 
 	/**
 	 * 超清视频地址。
 	 */
-	@JsonProperty("video_xhd_url")
 	private String videoXhdUrl;
 
 	/**
 	 * 高清视频地址。
 	 */
-	@JsonProperty("video_hd_url")
 	private String videoHdUrl;
 
 	/**
 	 * 标清视频地址。
 	 */
-	@JsonProperty("video_ld_url")
 	private String videoLdUrl;
 
 	/**

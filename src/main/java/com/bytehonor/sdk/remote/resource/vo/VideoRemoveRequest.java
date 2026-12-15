@@ -16,13 +16,9 @@ public class VideoRemoveRequest implements Serializable {
 
     private long ts;
 
-    public VideoRemoveRequest(String resid) {
-        this.resid = resid;
-        this.ts = System.currentTimeMillis();
-    }
-
     public VideoRemoveRequest() {
-        this(null);
+        this.resid = "";
+        this.ts = System.currentTimeMillis();
     }
 
     public String getResid() {

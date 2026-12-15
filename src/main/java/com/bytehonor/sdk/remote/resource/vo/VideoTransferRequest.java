@@ -18,14 +18,10 @@ public class VideoTransferRequest implements Serializable {
 
 	private long ts;
 
-	public VideoTransferRequest(String resid, Boolean permanent) {
-		this.resid = resid;
-		this.permanent = permanent;
-		this.ts = System.currentTimeMillis();
-	}
-
 	public VideoTransferRequest() {
-		this(null, null);
+		this.resid = "";
+		this.permanent = false;
+		this.ts = System.currentTimeMillis();
 	}
 
 	public String getResid() {

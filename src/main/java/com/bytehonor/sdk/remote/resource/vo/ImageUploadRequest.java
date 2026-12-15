@@ -2,8 +2,6 @@ package com.bytehonor.sdk.remote.resource.vo;
 
 import java.io.Serializable;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 /**
  * 图片上传请求对象。
  *
@@ -31,7 +29,6 @@ public class ImageUploadRequest implements Serializable {
     /**
      * 原始图片地址。
      */
-    @JsonProperty("origin_url")
     private String originUrl;
 
     /**

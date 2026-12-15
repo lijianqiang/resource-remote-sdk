@@ -2,8 +2,6 @@ package com.bytehonor.sdk.remote.resource.vo;
 
 import java.io.Serializable;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 /**
  * 快速上传请求对象。
  *
@@ -29,7 +27,6 @@ public class QuickUploadRequest implements Serializable {
      */
     private String type;
 
-    @JsonProperty("origin_url")
     /**
      * 原始资源地址。
      */

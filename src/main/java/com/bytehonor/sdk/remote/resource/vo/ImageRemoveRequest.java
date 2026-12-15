@@ -16,13 +16,9 @@ public class ImageRemoveRequest implements Serializable {
 
     private long ts;
 
-    public ImageRemoveRequest(String resid) {
-        this.resid = resid;
-        this.ts = System.currentTimeMillis();
-    }
-
     public ImageRemoveRequest() {
-        this(null);
+        this.resid = "";
+        this.ts = System.currentTimeMillis();
     }
 
     public String getResid() {
