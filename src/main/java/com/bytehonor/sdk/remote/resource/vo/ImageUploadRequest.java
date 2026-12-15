@@ -28,10 +28,10 @@ public class ImageUploadRequest implements Serializable {
 //    @JsonProperty("author_name")
 //    private String authorName;
 
-    @JsonProperty("origin_url")
     /**
      * 原始图片地址。
      */
+    @JsonProperty("origin_url")
     private String originUrl;
 
     /**
