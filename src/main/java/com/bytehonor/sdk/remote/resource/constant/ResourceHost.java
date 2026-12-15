@@ -17,7 +17,7 @@ public final class ResourceHost {
     /**
      * digitcdn-res 华东1（杭州）
      */
-    public static final String DIGIT_RES_OSS_HOST = "https://digitcdn-res.oss-cn-hangzhou.aliyuncs.com";
+    public static final String DIGITCDN_RES_OSS_HOST = "https://digitcdn-res.oss-cn-hangzhou.aliyuncs.com";
     
-    public static final String DIGIT_RES_CDN_HOST = "https://res.digitcdn.com";
+    public static final String DIGITCDN_RES_CDN_HOST = "https://res.digitcdn.com";
 }

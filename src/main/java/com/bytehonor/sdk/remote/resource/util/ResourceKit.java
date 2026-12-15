@@ -3,10 +3,9 @@ package com.bytehonor.sdk.remote.resource.util;
 import java.util.Objects;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.framework.lang.util.MD5Kit;
-import com.bytehonor.sdk.framework.lang.util.PathKit;
+import com.bytehonor.sdk.framework.lang.util.KeyBuilder;
 import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
+import com.bytehonor.sdk.remote.resource.vo.ResourceMeta;
 
 /**
  * 媒体资源标识、文件名与路径规则工具。
@@ -16,14 +15,18 @@ import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
  */
 public class ResourceKit {
 
-    public static String connect(String path1, String path2) {
-        Objects.requireNonNull(path1, "path1");
-        Objects.requireNonNull(path2, "path2");
+    public static String urlOf(String host, String path) {
+        return clearRightSlash(host) + withLeftSlash(path);
+    }
+    
+    public static String pathOf(String path1, String path2) {
+        StringKit.requireText(path1, "path1");
+        StringKit.requireText(path2, "path2");
 
         return formatPath(path1) + formatPath(path2);
     }
 
-    public static String connects(String... paths) {
+    public static String pathWith(String... paths) {
         Objects.requireNonNull(paths, "paths");
 
         StringBuilder sb = new StringBuilder();
@@ -42,15 +45,47 @@ public class ResourceKit {
      * @param path
      * @return
      */
-    private static String formatPath(String path) {
-        Objects.requireNonNull(path, "path");
-        if (path.startsWith(ResourceConstants.SPL) == false) {
-            path = ResourceConstants.SPL + path;
+    public static String formatPath(String path) {
+        StringKit.requireText(path, "path");
+        if (path.charAt(0) != ResourceConstants.SLASH) {
         }
-        if (path.endsWith(ResourceConstants.SPL)) {
-            path = path.substring(0, path.length() - 1);
-        }
+        path = withLeftSlash(path);
+        path = clearRightSlash(path);
         return path;
+    }
+
+    public static String withLeftSlash(String text) {
+        StringKit.requireText(text, "text");
+        if (text.charAt(0) != ResourceConstants.SLASH) {
+            text = ResourceConstants.SLASH + text;
+        }
+        return text;
+    }
+
+    public static String withRightSlash(String text) {
+        StringKit.requireText(text, "text");
+        int last = text.length() - 1;
+        if (text.charAt(last) != ResourceConstants.SLASH) {
+            text = text + ResourceConstants.SLASH;
+        }
+        return text;
+    }
+
+    public static String clearLeftSlash(String text) {
+        StringKit.requireText(text, "text");
+        if (text.charAt(0) == ResourceConstants.SLASH) {
+            text = text.substring(1);
+        }
+        return text;
+    }
+
+    public static String clearRightSlash(String text) {
+        StringKit.requireText(text, "text");
+        int last = text.length() - 1;
+        if (text.charAt(last) == ResourceConstants.SLASH) {
+            text = text.substring(0, last);
+        }
+        return text;
     }
 
     /**
@@ -59,11 +94,10 @@ public class ResourceKit {
      * @param url 原始 URL
      * @return 资源标识
      */
-    public static String resid(String url) {
-        Tools.requireNonNull(url, "url");
-        StringBuilder raw = new StringBuilder();
-        raw.append(url.length()).append("&").append(url);
-        return MD5Kit.md5(raw.toString());
+    public static String residOf(String url) {
+        StringKit.requireText(url, "url");
+        url = cleanUrl(url);
+        return KeyBuilder.md5(url.length(), url);
     }
 
     /**
@@ -73,12 +107,12 @@ public class ResourceKit {
      * @param subfix 文件后缀
      * @return 文件名
      */
-    public static String nameByResid(String resid, String subfix) {
-        Tools.requireNonNull(resid, "resid");
+    public static String nameOf(String resid, String subfix) {
+        StringKit.requireText(resid, "resid");
 
-        StringBuilder sb = new StringBuilder(resid);
-        if (subfix != null && subfix.length() > 1) {
-            if (subfix.startsWith(ResourceConstants.DOT) == false) {
+        StringBuilder sb = new StringBuilder().append(resid);
+        if (StringKit.isNotEmpty(subfix)) {
+            if (subfix.charAt(0) != ResourceConstants.DOT) {
                 sb.append(ResourceConstants.DOT);
             }
             sb.append(subfix);
@@ -86,36 +120,34 @@ public class ResourceKit {
         return sb.toString();
     }
 
-    /**
-     * 根据 URL 生成资源文件名。
-     *
-     * @param url 原始 URL
-     * @return 文件名
-     */
-    public static String nameByUrl(String url) {
-        String resid = resid(url);
-        String subfix = PathKit.subfixWithDot(url);
-        return nameByResid(resid, subfix);
+    public static String subfixOf(String url) {
+        StringKit.requireText(url, "url");
+        url = cleanUrl(url);
+        int at = url.lastIndexOf(ResourceConstants.DOT);
+        if (at < 0) {
+            return "";
+        }
+        return url.substring(at + 1).toLowerCase();
     }
 
-    /**
-     * 路径规则： /{tmp}/{fileDir}/{fileName}
-     * 
-     * 斜杠开头
-     * 
-     * @param fileDir
-     * @param fileName
-     * @param permanent
-     * @return
-     */
-    public static String fullPath(String fileDir, String fileName, boolean permanent) {
-        Tools.requireNonNull(fileDir, "fileDir"); // 不能为空
-        Tools.requireNonNull(fileName, "fileName"); // 不能为空
-
-        String path = PathKit.connect(fileDir, fileName);
-        if (permanent == false) {
-            path = PathKit.connect(ResourceConstants.TEMP_DIR, path);
+    private static String cleanUrl(String url) {
+        if (StringKit.isEmpty(url)) {
+            return "";
         }
-        return path;
+        int at = url.indexOf(ResourceConstants.QUT);
+        if (at > 0) {
+            url = url.substring(0, at);
+        }
+        return url;
+    }
+
+    public static ResourceMeta metaOf(String url) {
+        StringKit.requireText(url, "url");
+
+        ResourceMeta info = new ResourceMeta();
+        info.setResid(ResourceKit.residOf(url));
+        info.setSubfix(ResourceKit.subfixOf(url));
+        info.setName(ResourceKit.nameOf(info.getResid(), info.getSubfix()));
+        return info;
     }
 }

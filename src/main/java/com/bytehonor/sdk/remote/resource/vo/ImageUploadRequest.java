@@ -8,6 +8,7 @@ import java.io.Serializable;
  * @author lijianqiang
  *
  */
+@Deprecated
 public class ImageUploadRequest implements Serializable {
 
     private static final long serialVersionUID = 5838235414008663670L;

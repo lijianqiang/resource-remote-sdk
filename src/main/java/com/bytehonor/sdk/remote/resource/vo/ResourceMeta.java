@@ -1,20 +1,17 @@
 package com.bytehonor.sdk.remote.resource.vo;
 
-public class ResourceInfo {
+public class ResourceMeta {
 
     private String resid;
 
     private String subfix;
-    
-    private String name;
-    
-    public static ResourceInfo parse(String orginUrl) {
-        return null;
-    }
 
-    public ResourceInfo() {
+    private String name;
+
+    public ResourceMeta() {
         this.resid = "";
         this.subfix = "";
+        this.name = "";
     }
 
     public String getResid() {
@@ -40,5 +37,5 @@ public class ResourceInfo {
     public void setName(String name) {
         this.name = name;
     }
-    
+
 }
