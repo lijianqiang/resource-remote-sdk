@@ -1,5 +1,8 @@
 package com.bytehonor.sdk.remote.resource.util;
 
+import java.util.Objects;
+
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.util.MD5Kit;
 import com.bytehonor.sdk.framework.lang.util.PathKit;
@@ -12,6 +15,43 @@ import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
  *
  */
 public class ResourceKit {
+
+    public static String connect(String path1, String path2) {
+        Objects.requireNonNull(path1, "path1");
+        Objects.requireNonNull(path2, "path2");
+
+        return formatPath(path1) + formatPath(path2);
+    }
+
+    public static String connects(String... paths) {
+        Objects.requireNonNull(paths, "paths");
+
+        StringBuilder sb = new StringBuilder();
+        for (String path : paths) {
+            if (StringKit.isBlank(path)) {
+                continue;
+            }
+            sb.append(formatPath(path));
+        }
+        return sb.toString();
+    }
+
+    /**
+     * 返回 /path 格式，仅左侧斜杠
+     * 
+     * @param path
+     * @return
+     */
+    private static String formatPath(String path) {
+        Objects.requireNonNull(path, "path");
+        if (path.startsWith(ResourceConstants.SPL) == false) {
+            path = ResourceConstants.SPL + path;
+        }
+        if (path.endsWith(ResourceConstants.SPL)) {
+            path = path.substring(0, path.length() - 1);
+        }
+        return null;
+    }
 
     /**
      * 根据 URL 生成资源唯一标识 resid。
