@@ -5,7 +5,7 @@ import java.io.Serializable;
 import com.bytehonor.sdk.remote.resource.util.ResourceKit;
 
 /**
- * 图片上传请求对象。
+ * FILE 上传请求对象。
  *
  * @author lijianqiang
  *

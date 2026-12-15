@@ -2,7 +2,7 @@ package com.bytehonor.sdk.remote.resource.vo;
 
 import com.bytehonor.sdk.remote.resource.util.ResourceKit;
 
-public final class StoreResult {
+public final class StoreAction {
 
     private String resid;
 
@@ -12,7 +12,7 @@ public final class StoreResult {
 
     private String filePath;
     
-    public StoreResult() {
+    public StoreAction() {
         this.resid = "";
         this.subfix = "";
         this.name = "";

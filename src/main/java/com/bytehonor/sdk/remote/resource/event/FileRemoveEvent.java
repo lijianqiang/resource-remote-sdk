@@ -1,24 +1,30 @@
-package com.bytehonor.sdk.remote.resource.vo;
+package com.bytehonor.sdk.remote.resource.event;
 
 import java.io.Serializable;
 
 /**
- * 图片删除请求对象。
+ * FILE 删除请求对象。
  *
  * @author lijianqiang
  *
  */
-public class ImageRemoveRequest implements Serializable {
+public class FileRemoveEvent implements Serializable {
 
     private static final long serialVersionUID = -6625175171115958696L;
 
     private String resid;
 
-    private long ts;
+    private Long ts;
 
-    public ImageRemoveRequest() {
+    public FileRemoveEvent() {
         this.resid = "";
         this.ts = System.currentTimeMillis();
+    }
+
+    public static FileRemoveEvent of(String resid) {
+        FileRemoveEvent event = new FileRemoveEvent();
+        event.setResid(resid);
+        return event;
     }
 
     public String getResid() {
@@ -29,11 +35,11 @@ public class ImageRemoveRequest implements Serializable {
         this.resid = resid;
     }
 
-    public long getTs() {
+    public Long getTs() {
         return ts;
     }
 
-    public void setTs(long ts) {
+    public void setTs(Long ts) {
         this.ts = ts;
     }
 

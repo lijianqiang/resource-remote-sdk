@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.remote.resource.constant.ResourceHost;
 import com.bytehonor.sdk.remote.resource.event.FileStoreEvent;
-import com.bytehonor.sdk.remote.resource.vo.StoreResult;
+import com.bytehonor.sdk.remote.resource.vo.StoreAction;
 
 public class ResourceStoreKitTest {
 
@@ -17,9 +17,9 @@ public class ResourceStoreKitTest {
     @Test
     public void test() {
         String originUrl = "https://res.weibo.com/path/image.png?time=123";
-        FileStoreEvent event = FileStoreEvent.of(originUrl, false).pathWith("weibo", "image");
+        FileStoreEvent event = FileStoreEvent.of(originUrl, true).pathWith("weibo", "image");
 
-        StoreResult result = ResourceStoreKit.build(event);
+        StoreAction result = ResourceStoreKit.build(event);
         LOG.info("filePath:{}", result.getFilePath());
         String fileUrl = result.toFileUrl(ResourceHost.DIGITCDN_RES_CDN_HOST);
         LOG.info("fileUrl:{}", fileUrl);
