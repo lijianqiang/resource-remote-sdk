@@ -15,9 +15,11 @@ public class ResourceMetaTest {
     @Test
     public void test() {
         String url = "https://res.digitcdn.com/path/image.png?time=123";
-        ResourceMeta meta = ResourceKit.metaOf(url);
-        LOG.info("name:{}", meta.getName()); // 1e2f20ad1fe89a53157b543676165e86.png
-        assertTrue("png".equals(meta.getSubfix()));
+        String resid = ResourceKit.residOf(url);
+        String subfix = ResourceKit.subfixOf(url);
+        String name = ResourceKit.nameOf(resid, subfix);
+        LOG.info("name:{}", name); // 1e2f20ad1fe89a53157b543676165e86.png
+        assertTrue("png".equals(subfix));
     }
 
 }

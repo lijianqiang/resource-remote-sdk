@@ -11,4 +11,5 @@ public final class AliyunAmerica {
     public static String urlOss(String path) { 
         return ResourceKit.urlOf(ResourceHost.BYTEHONOR_VPN_OSS_HOST, path);
     }
+    
 }

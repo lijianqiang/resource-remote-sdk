@@ -1,9 +1,6 @@
 package com.bytehonor.sdk.remote.resource.util;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
-import com.bytehonor.sdk.remote.resource.vo.StoreRule;
 
 /**
  * 阿里云 OSS Key 工具。
@@ -16,44 +13,44 @@ public class AliyunOssKit {
     /**
      * 不能以斜杆开头
      * 
-     * @param text
+     * @param filePath
      * @return
      */
-    private static String formatOssKey(String text) {
-        StringKit.requireText(text, "text");
-        return ResourceKit.clearLeftSlash(text);
+    public static String formatOssKey(String filePath) {
+        StringKit.requireText(filePath, "filePath");
+        return ResourceKit.clearLeftSlash(filePath);
     }
 
-    /**
-     * OSS的KEY规则： {tmp}/{path}/{name}
-     * 
-     * 无斜杠开头
-     * 
-     * @param rule
-     * @return
-     */
-    public static String buildOssKey(StoreRule rule) {
-        String ossPath = buildOssPath(rule);
-        return formatOssKey(ossPath);
-    }
-
-    /**
-     * 路径规则： /{tmp}/{path}/{name}
-     * 
-     * 斜杠开头
-     * 
-     * @param rule
-     * @return
-     */
-    private static String buildOssPath(StoreRule rule) {
-        Tools.requireNonNull(rule, "rule"); // 不能为空
-
-        String fullPath = ResourceKit.pathOf(rule.getStorePath(), rule.getStoreName());
-        if (rule.isPermanent() == false) {
-            fullPath = ResourceKit.pathOf(ResourceConstants.TEMP_DIR, fullPath);
-        }
-        return fullPath;
-    }
+//    /**
+//     * OSS的KEY规则： {tmp}/{path}/{name}
+//     * 
+//     * 无斜杠开头
+//     * 
+//     * @param rule
+//     * @return
+//     */
+//    public static String buildOssKey(StoreRule rule) {
+//        String ossPath = buildOssPath(rule);
+//        return formatOssKey(ossPath);
+//    }
+//
+//    /**
+//     * 路径规则： /{tmp}/{path}/{name}
+//     * 
+//     * 斜杠开头
+//     * 
+//     * @param rule
+//     * @return
+//     */
+//    private static String buildOssPath(StoreRule rule) {
+//        Tools.requireNonNull(rule, "rule"); // 不能为空
+//
+//        String fullPath = ResourceKit.pathOf(rule.getStorePath(), rule.getStoreName());
+//        if (rule.isPermanent() == false) {
+//            fullPath = ResourceKit.pathOf(ResourceConstants.TEMP_DIR, fullPath);
+//        }
+//        return fullPath;
+//    }
 
 //    /**
 //     * 不能以斜杆开头

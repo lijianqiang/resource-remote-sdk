@@ -5,7 +5,6 @@ import java.util.Objects;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.util.KeyBuilder;
 import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
-import com.bytehonor.sdk.remote.resource.vo.ResourceMeta;
 
 /**
  * 媒体资源标识、文件名与路径规则工具。
@@ -16,6 +15,8 @@ import com.bytehonor.sdk.remote.resource.vo.ResourceMeta;
 public class ResourceKit {
 
     public static String urlOf(String host, String path) {
+        StringKit.requireText(host, "host");
+        StringKit.requireText(path, "path");
         return clearRightSlash(host) + withLeftSlash(path);
     }
     
@@ -139,15 +140,5 @@ public class ResourceKit {
             url = url.substring(0, at);
         }
         return url;
-    }
-
-    public static ResourceMeta metaOf(String url) {
-        StringKit.requireText(url, "url");
-
-        ResourceMeta info = new ResourceMeta();
-        info.setResid(ResourceKit.residOf(url));
-        info.setSubfix(ResourceKit.subfixOf(url));
-        info.setName(ResourceKit.nameOf(info.getResid(), info.getSubfix()));
-        return info;
     }
 }

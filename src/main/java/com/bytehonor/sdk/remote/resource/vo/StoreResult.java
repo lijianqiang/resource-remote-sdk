@@ -1,6 +1,8 @@
 package com.bytehonor.sdk.remote.resource.vo;
 
-public class ResourceMeta {
+import com.bytehonor.sdk.remote.resource.util.ResourceKit;
+
+public final class StoreResult {
 
     private String resid;
 
@@ -8,10 +10,17 @@ public class ResourceMeta {
 
     private String name;
 
-    public ResourceMeta() {
+    private String filePath;
+    
+    public StoreResult() {
         this.resid = "";
         this.subfix = "";
         this.name = "";
+        this.filePath = "";
+    }
+    
+    public String toFileUrl(String host) {
+        return ResourceKit.urlOf(host, filePath);
     }
 
     public String getResid() {
@@ -36,6 +45,14 @@ public class ResourceMeta {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getFilePath() {
+        return filePath;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
     }
 
 }
