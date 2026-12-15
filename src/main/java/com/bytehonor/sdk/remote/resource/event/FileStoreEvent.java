@@ -5,7 +5,7 @@ import java.io.Serializable;
 import com.bytehonor.sdk.remote.resource.util.ResourceKit;
 
 /**
- * FILE 上传请求对象。
+ * FILE 存储请求消息。
  *
  * @author lijianqiang
  *
@@ -34,11 +34,17 @@ public class FileStoreEvent implements Serializable {
      */
     private String referer;
 
+    /**
+     * 服务请求者
+     */
+    private String caller;
+
     public FileStoreEvent() {
         this.originUrl = "";
         this.storePath = "";
         this.permanent = false;
         this.referer = "";
+        this.caller = "";
     }
 
     public static FileStoreEvent of(String originUrl, boolean permanent) {
@@ -86,4 +92,13 @@ public class FileStoreEvent implements Serializable {
     public void setReferer(String referer) {
         this.referer = referer;
     }
+
+    public String getCaller() {
+        return caller;
+    }
+
+    public void setCaller(String caller) {
+        this.caller = caller;
+    }
+
 }

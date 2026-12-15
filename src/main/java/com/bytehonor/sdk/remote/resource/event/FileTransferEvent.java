@@ -3,7 +3,7 @@ package com.bytehonor.sdk.remote.resource.event;
 import java.io.Serializable;
 
 /**
- * FILE 转存请求对象。
+ * FILE 转存请求消息。
  *
  * @author lijianqiang
  *

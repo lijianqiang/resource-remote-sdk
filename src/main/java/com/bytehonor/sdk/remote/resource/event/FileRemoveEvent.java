@@ -3,7 +3,7 @@ package com.bytehonor.sdk.remote.resource.event;
 import java.io.Serializable;
 
 /**
- * FILE 删除请求对象。
+ * FILE 删除消息。
  *
  * @author lijianqiang
  *

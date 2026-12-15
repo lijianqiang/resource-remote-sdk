@@ -24,23 +24,6 @@ public class ResourceStoreKit {
         return action;
     }
 
-    public static void build(FileStoreEvent event, ResourceCallback callback) {
-        String resid = ResourceKit.residOf(event.getOriginUrl());
-        String subfix = ResourceKit.subfixOf(event.getOriginUrl());
-        String name = ResourceKit.nameOf(resid, subfix);
-        StoreRule rule = StoreRule.of(event.getStorePath(), name, event.getPermanent());
-
-        StoreAction action = new StoreAction();
-        action.setResid(resid);
-        action.setSubfix(subfix);
-        action.setName(name);
-        action.setFilePath(buildFilePath(rule));
-
-        if (callback != null) {
-            callback.handle(action);
-        }
-    }
-
     /**
      * 路径规则： /{prefix}/{path}/{name}
      * 
