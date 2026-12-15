@@ -16,12 +16,29 @@ public class ResourceStoreKit {
         String name = ResourceKit.nameOf(resid, subfix);
         StoreRule rule = StoreRule.of(event.getStorePath(), name, event.getPermanent());
 
-        StoreAction result = new StoreAction();
-        result.setResid(resid);
-        result.setSubfix(subfix);
-        result.setName(name);
-        result.setFilePath(buildFilePath(rule));
-        return result;
+        StoreAction action = new StoreAction();
+        action.setResid(resid);
+        action.setSubfix(subfix);
+        action.setName(name);
+        action.setFilePath(buildFilePath(rule));
+        return action;
+    }
+
+    public static void build(FileStoreEvent event, ResourceCallback callback) {
+        String resid = ResourceKit.residOf(event.getOriginUrl());
+        String subfix = ResourceKit.subfixOf(event.getOriginUrl());
+        String name = ResourceKit.nameOf(resid, subfix);
+        StoreRule rule = StoreRule.of(event.getStorePath(), name, event.getPermanent());
+
+        StoreAction action = new StoreAction();
+        action.setResid(resid);
+        action.setSubfix(subfix);
+        action.setName(name);
+        action.setFilePath(buildFilePath(rule));
+
+        if (callback != null) {
+            callback.handle(action);
+        }
     }
 
     /**
