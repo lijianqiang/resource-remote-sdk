@@ -50,7 +50,7 @@ public class ResourceKit {
         if (path.endsWith(ResourceConstants.SPL)) {
             path = path.substring(0, path.length() - 1);
         }
-        return null;
+        return path;
     }
 
     /**
