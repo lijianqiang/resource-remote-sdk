@@ -1,9 +1,8 @@
 package com.bytehonor.sdk.remote.resource.util;
 
-import java.util.Objects;
-
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.util.KeyBuilder;
+import com.bytehonor.sdk.framework.lang.util.PathKit;
 import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
 
 /**
@@ -17,107 +16,9 @@ public class ResourceKit {
     public static String urlOf(String host, String path) {
         StringKit.requireText(host, "host");
         StringKit.requireText(path, "path");
-        return clearRightSlash(host) + withLeftSlash(path);
+        return PathKit.clearRightSlash(host) + PathKit.withLeftSlash(path);
     }
     
-    public static String pathOf(String path1, String path2) {
-        StringKit.requireText(path1, "path1");
-        StringKit.requireText(path2, "path2");
-
-        return formatPath(path1) + formatPath(path2);
-    }
-
-    public static String pathWith(String... paths) {
-        Objects.requireNonNull(paths, "paths");
-
-        StringBuilder sb = new StringBuilder();
-        for (String path : paths) {
-            if (StringKit.isBlank(path)) {
-                continue;
-            }
-            sb.append(formatPath(path));
-        }
-        return sb.toString();
-    }
-
-    /**
-     * 返回 /path 格式，仅保留左侧一个斜杠，并去除首尾多余斜杠。
-     * 
-     * @param path
-     * @return
-     */
-    public static String formatPath(String path) {
-        StringKit.requireText(path, "path");
-        path = clearLeftSlash(path);
-        if (path.isEmpty()) {
-            return "";
-        }
-        path = clearRightSlash(path);
-        return withLeftSlash(path);
-    }
-
-    /**
-     * 保证以单个斜杠开头，多余的前导斜杠会被合并。
-     *
-     * @param text
-     * @return
-     */
-    public static String withLeftSlash(String text) {
-        StringKit.requireText(text, "text");
-        int i = 0;
-        int length = text.length();
-        while (i < length && text.charAt(i) == ResourceConstants.SLASH) {
-            i++;
-        }
-        return ResourceConstants.SLASH + text.substring(i);
-    }
-
-    /**
-     * 保证以单个斜杠结尾，多余的尾部斜杠会被合并。
-     *
-     * @param text
-     * @return
-     */
-    public static String withRightSlash(String text) {
-        StringKit.requireText(text, "text");
-        int end = text.length();
-        while (end > 0 && text.charAt(end - 1) == ResourceConstants.SLASH) {
-            end--;
-        }
-        return text.substring(0, end) + ResourceConstants.SLASH;
-    }
-
-    /**
-     * 去除所有前导斜杠。
-     *
-     * @param text
-     * @return
-     */
-    public static String clearLeftSlash(String text) {
-        StringKit.requireText(text, "text");
-        int i = 0;
-        int length = text.length();
-        while (i < length && text.charAt(i) == ResourceConstants.SLASH) {
-            i++;
-        }
-        return text.substring(i);
-    }
-
-    /**
-     * 去除所有尾部斜杠。
-     *
-     * @param text
-     * @return
-     */
-    public static String clearRightSlash(String text) {
-        StringKit.requireText(text, "text");
-        int end = text.length();
-        while (end > 0 && text.charAt(end - 1) == ResourceConstants.SLASH) {
-            end--;
-        }
-        return text.substring(0, end);
-    }
-
     /**
      * 根据 URL 生成资源唯一标识 resid。
      *

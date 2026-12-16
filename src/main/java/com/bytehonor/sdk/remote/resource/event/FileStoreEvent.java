@@ -2,7 +2,7 @@ package com.bytehonor.sdk.remote.resource.event;
 
 import java.io.Serializable;
 
-import com.bytehonor.sdk.remote.resource.util.ResourceKit;
+import com.bytehonor.sdk.framework.lang.util.PathKit;
 
 /**
  * FILE 存储请求消息。
@@ -56,7 +56,7 @@ public class FileStoreEvent implements Serializable {
 
     public FileStoreEvent pathWith(String... paths) {
         if (paths != null) {
-            this.setStorePath(ResourceKit.pathWith(paths));
+            this.setStorePath(PathKit.connect(paths));
         }
         return this;
     }

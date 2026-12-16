@@ -1,6 +1,7 @@
 package com.bytehonor.sdk.remote.resource.util;
 
 import com.bytehonor.sdk.framework.lang.core.Tools;
+import com.bytehonor.sdk.framework.lang.util.PathKit;
 import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
 import com.bytehonor.sdk.remote.resource.event.FileStoreEvent;
 import com.bytehonor.sdk.remote.resource.vo.StoreAction;
@@ -36,11 +37,11 @@ public class ResourceStoreKit {
     public static String buildFilePath(StoreRule rule) {
         Tools.requireNonNull(rule, "rule"); // 不能为空
 
-        String fullPath = ResourceKit.pathOf(rule.getStorePath(), rule.getStoreName());
+        String fullPath = PathKit.connect(rule.getStorePath(), rule.getStoreName());
         if (rule.isPermanent()) {
-            fullPath = ResourceKit.pathOf(ResourceConstants.ROOT_DIR, fullPath);
+            fullPath = PathKit.connect(ResourceConstants.ROOT_DIR, fullPath);
         } else {
-            fullPath = ResourceKit.pathOf(ResourceConstants.TEMP_DIR, fullPath);
+            fullPath = PathKit.connect(ResourceConstants.TEMP_DIR, fullPath);
         }
         return fullPath;
     }

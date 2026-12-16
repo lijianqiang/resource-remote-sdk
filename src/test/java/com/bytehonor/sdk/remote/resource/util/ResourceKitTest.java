@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+import com.bytehonor.sdk.framework.lang.util.PathKit;
+
 /**
  * {@link ResourceKit} 单元测试：路径拼接、斜杠处理、resid/文件名/后缀解析。
  */
@@ -57,134 +59,128 @@ public class ResourceKitTest {
 
     @Test
     public void testPathOfNormalize() {
-        assertEquals("/a/b", ResourceKit.pathOf("a", "b"));
-        assertEquals("/a/b", ResourceKit.pathOf("/a/", "/b/"));
-        assertEquals("/a/b", ResourceKit.pathOf("a/", "b"));
-        assertEquals("/a/b", ResourceKit.pathOf("/a", "b/"));
-        assertEquals("/images/2026/a.png", ResourceKit.pathOf("images/2026/", "a.png"));
+        assertEquals("/a/b", PathKit.connect("a", "b"));
+        assertEquals("/a/b", PathKit.connect("/a/", "/b/"));
+        assertEquals("/a/b", PathKit.connect("a/", "b"));
+        assertEquals("/a/b", PathKit.connect("/a", "b/"));
+        assertEquals("/images/2026/a.png", PathKit.connect("images/2026/", "a.png"));
     }
 
     @Test
     public void testPathOfSingleSlashSegment() {
-        assertEquals("/a", ResourceKit.pathOf("/", "a"));
-        assertEquals("/a", ResourceKit.pathOf("a", "/"));
+        assertEquals("/a", PathKit.connect("/", "a"));
+        assertEquals("/a", PathKit.connect("a", "/"));
     }
 
     @Test
     public void testPathOfInvalidArgs() {
-        IllegalArgumentException ex1 = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.pathOf("", "b"));
-        assertEquals("path1 required", ex1.getMessage());
+        // PathKit.connect 会跳过 null 与空白片段，而不是抛参数异常
+        assertEquals("/b", PathKit.connect("", "b"));
+        assertEquals("/a", PathKit.connect("a", " "));
+        assertEquals("/b", PathKit.connect(null, "b"));
+        assertEquals("/a", PathKit.connect("a", null));
 
-        IllegalArgumentException ex2 = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.pathOf("a", " "));
-        assertEquals("path2 required", ex2.getMessage());
-
-        IllegalArgumentException ex3 = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.pathOf(null, "b"));
-        assertEquals("path1 required", ex3.getMessage());
-
-        IllegalArgumentException ex4 = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.pathOf("a", null));
-        assertEquals("path2 required", ex4.getMessage());
+        NullPointerException ex = assertThrows(NullPointerException.class,
+                () -> PathKit.connect((String[]) null));
+        assertEquals("paths", ex.getMessage());
     }
 
     @Test
     public void testFormatPath() {
-        assertEquals("/a", ResourceKit.formatPath("a"));
-        assertEquals("/a", ResourceKit.formatPath("/a"));
-        assertEquals("/a", ResourceKit.formatPath("a/"));
-        assertEquals("/a", ResourceKit.formatPath("/a/"));
-        assertEquals("/a/b/c", ResourceKit.formatPath("a/b/c"));
-        assertEquals("/a/b", ResourceKit.formatPath("/a/b/"));
+        assertEquals("/a", PathKit.format("a"));
+        assertEquals("/a", PathKit.format("/a"));
+        assertEquals("/a", PathKit.format("a/"));
+        assertEquals("/a", PathKit.format("/a/"));
+        assertEquals("/a/b/c", PathKit.format("a/b/c"));
+        assertEquals("/a/b", PathKit.format("/a/b/"));
     }
 
     @Test
     public void testFormatPathCollapseExtraSlashes() {
-        assertEquals("/a", ResourceKit.formatPath("//a"));
-        assertEquals("/a", ResourceKit.formatPath("//a//"));
-        assertEquals("/a/b", ResourceKit.formatPath("///a/b///"));
-        assertEquals("", ResourceKit.formatPath("/"));
-        assertEquals("", ResourceKit.formatPath("///"));
+        assertEquals("/a", PathKit.format("//a"));
+        assertEquals("/a", PathKit.format("//a//"));
+        assertEquals("/a/b", PathKit.format("///a/b///"));
+        assertEquals("", PathKit.format("/"));
+        assertEquals("", PathKit.format("///"));
     }
 
     @Test
     public void testFormatPathInvalidArgs() {
         IllegalArgumentException ex1 = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.formatPath(null));
+                () -> PathKit.format(null));
         assertEquals("path required", ex1.getMessage());
 
         IllegalArgumentException ex2 = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.formatPath("   "));
+                () -> PathKit.format("   "));
         assertEquals("path required", ex2.getMessage());
     }
 
     @Test
     public void testWithLeftSlash() {
-        assertEquals("/a", ResourceKit.withLeftSlash("a"));
-        assertEquals("/a", ResourceKit.withLeftSlash("/a"));
-        assertEquals("/a", ResourceKit.withLeftSlash("//a"));
-        assertEquals("/", ResourceKit.withLeftSlash("/"));
-        assertEquals("/", ResourceKit.withLeftSlash("///"));
-        assertEquals("/a/b", ResourceKit.withLeftSlash("a/b"));
-        assertEquals("/", ResourceKit.withLeftSlash("/"));
+        assertEquals("/a", PathKit.withLeftSlash("a"));
+        assertEquals("/a", PathKit.withLeftSlash("/a"));
+        assertEquals("/a", PathKit.withLeftSlash("//a"));
+        assertEquals("/", PathKit.withLeftSlash("/"));
+        assertEquals("/", PathKit.withLeftSlash("///"));
+        assertEquals("/a/b", PathKit.withLeftSlash("a/b"));
+        assertEquals("/", PathKit.withLeftSlash("/"));
     }
 
     @Test
     public void testWithLeftSlashInvalidArgs() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.withLeftSlash(""));
+                () -> PathKit.withLeftSlash(""));
         assertEquals("text required", ex.getMessage());
     }
 
     @Test
     public void testWithRightSlash() {
-        assertEquals("a/", ResourceKit.withRightSlash("a"));
-        assertEquals("a/", ResourceKit.withRightSlash("a/"));
-        assertEquals("a/", ResourceKit.withRightSlash("a//"));
-        assertEquals("a/b/", ResourceKit.withRightSlash("a/b"));
-        assertEquals("/", ResourceKit.withRightSlash("/"));
-        assertEquals("/", ResourceKit.withRightSlash("//"));
+        assertEquals("a/", PathKit.withRightSlash("a"));
+        assertEquals("a/", PathKit.withRightSlash("a/"));
+        assertEquals("a/", PathKit.withRightSlash("a//"));
+        assertEquals("a/b/", PathKit.withRightSlash("a/b"));
+        assertEquals("/", PathKit.withRightSlash("/"));
+        assertEquals("/", PathKit.withRightSlash("//"));
     }
 
     @Test
     public void testWithRightSlashInvalidArgs() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.withRightSlash(null));
+                () -> PathKit.withRightSlash(null));
         assertEquals("text required", ex.getMessage());
     }
 
     @Test
     public void testClearLeftSlash() {
-        assertEquals("a", ResourceKit.clearLeftSlash("a"));
-        assertEquals("a", ResourceKit.clearLeftSlash("/a"));
-        assertEquals("a/b", ResourceKit.clearLeftSlash("/a/b"));
-        assertEquals("", ResourceKit.clearLeftSlash("/"));
-        assertEquals("a", ResourceKit.clearLeftSlash("//a"));
-        assertEquals("", ResourceKit.clearLeftSlash("///"));
+        assertEquals("a", PathKit.clearLeftSlash("a"));
+        assertEquals("a", PathKit.clearLeftSlash("/a"));
+        assertEquals("a/b", PathKit.clearLeftSlash("/a/b"));
+        assertEquals("", PathKit.clearLeftSlash("/"));
+        assertEquals("a", PathKit.clearLeftSlash("//a"));
+        assertEquals("", PathKit.clearLeftSlash("///"));
     }
 
     @Test
     public void testClearLeftSlashInvalidArgs() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.clearLeftSlash(" "));
+                () -> PathKit.clearLeftSlash(" "));
         assertEquals("text required", ex.getMessage());
     }
 
     @Test
     public void testClearRightSlash() {
-        assertEquals("a", ResourceKit.clearRightSlash("a"));
-        assertEquals("a", ResourceKit.clearRightSlash("a/"));
-        assertEquals("a/b", ResourceKit.clearRightSlash("a/b/"));
-        assertEquals("", ResourceKit.clearRightSlash("/"));
-        assertEquals("a", ResourceKit.clearRightSlash("a//"));
-        assertEquals("", ResourceKit.clearRightSlash("///"));
+        assertEquals("a", PathKit.clearRightSlash("a"));
+        assertEquals("a", PathKit.clearRightSlash("a/"));
+        assertEquals("a/b", PathKit.clearRightSlash("a/b/"));
+        assertEquals("", PathKit.clearRightSlash("/"));
+        assertEquals("a", PathKit.clearRightSlash("a//"));
+        assertEquals("", PathKit.clearRightSlash("///"));
     }
 
     @Test
     public void testClearRightSlashInvalidArgs() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
-                () -> ResourceKit.clearRightSlash(""));
+                () -> PathKit.clearRightSlash(""));
         assertEquals("text required", ex.getMessage());
     }
 
