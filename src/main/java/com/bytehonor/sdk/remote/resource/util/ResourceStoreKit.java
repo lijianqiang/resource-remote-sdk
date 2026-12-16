@@ -14,7 +14,8 @@ public class ResourceStoreKit {
         String resid = ResourceKit.residOf(event.getOriginUrl());
         String subfix = ResourceKit.subfixOf(event.getOriginUrl());
         String name = ResourceKit.nameOf(resid, subfix);
-        StoreRule rule = StoreRule.of(event.getStorePath(), name, event.getPermanent());
+        // permanent 允许为 null，按非永久处理，避免 Boolean 拆箱 NPE
+        StoreRule rule = StoreRule.of(event.getStorePath(), name, Boolean.TRUE.equals(event.getPermanent()));
 
         StoreAction action = new StoreAction();
         action.setResid(resid);
