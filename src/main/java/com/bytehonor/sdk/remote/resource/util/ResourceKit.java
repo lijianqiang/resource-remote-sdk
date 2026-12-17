@@ -1,9 +1,9 @@
 package com.bytehonor.sdk.remote.resource.util;
 
+import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.util.KeyBuilder;
 import com.bytehonor.sdk.framework.lang.util.PathKit;
-import com.bytehonor.sdk.remote.resource.constant.ResourceConstants;
 
 /**
  * 媒体资源标识、文件名与路径规则工具。
@@ -43,8 +43,8 @@ public class ResourceKit {
 
         StringBuilder sb = new StringBuilder().append(resid);
         if (StringKit.isNotBlank(subfix)) {
-            if (subfix.charAt(0) != ResourceConstants.DOT) {
-                sb.append(ResourceConstants.DOT);
+            if (subfix.charAt(0) != CharConstants.DOT) {
+                sb.append(CharConstants.DOT);
             }
             sb.append(subfix);
         }
@@ -61,8 +61,8 @@ public class ResourceKit {
     public static String subfixOf(String url) {
         StringKit.requireText(url, "url");
         String path = pathOfUrl(cleanUrl(url));
-        int dot = path.lastIndexOf(ResourceConstants.DOT);
-        int slash = path.lastIndexOf(ResourceConstants.SLASH);
+        int dot = path.lastIndexOf(CharConstants.DOT);
+        int slash = path.lastIndexOf(CharConstants.SLASH);
         if (dot < 0 || dot <= slash) {
             return "";
         }
@@ -77,11 +77,11 @@ public class ResourceKit {
             return "";
         }
         int end = url.length();
-        int question = url.indexOf(ResourceConstants.QUT);
+        int question = url.indexOf(CharConstants.QUT);
         if (question >= 0 && question < end) {
             end = question;
         }
-        int hash = url.indexOf(ResourceConstants.HASH);
+        int hash = url.indexOf(CharConstants.HASH);
         if (hash >= 0 && hash < end) {
             end = hash;
         }
@@ -101,7 +101,7 @@ public class ResourceKit {
         } else {
             return url;
         }
-        int slash = url.indexOf(ResourceConstants.SLASH, hostStart);
+        int slash = url.indexOf(CharConstants.SLASH, hostStart);
         if (slash < 0) {
             return "";
         }
