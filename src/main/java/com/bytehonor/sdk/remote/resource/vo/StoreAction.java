@@ -8,17 +8,20 @@ public final class StoreAction {
 
     private String subfix;
 
+    private String domain;
+
     private String name;
 
     private String filePath;
-    
+
     public StoreAction() {
         this.resid = "";
         this.subfix = "";
         this.name = "";
+        this.domain = "";
         this.filePath = "";
     }
-    
+
     public String toFileUrl(String host) {
         return ResourceKit.urlOf(host, filePath);
     }
@@ -37,6 +40,14 @@ public final class StoreAction {
 
     public void setSubfix(String subfix) {
         this.subfix = subfix;
+    }
+
+    public String getDomain() {
+        return domain;
+    }
+
+    public void setDomain(String domain) {
+        this.domain = domain;
     }
 
     public String getName() {
